@@ -151,19 +151,32 @@ export class Shell {
     start.addEventListener('click', () => this.actions.start());
     const touch = el('button', { class: 'btn btn-ghost', type: 'button', text: t('app.touch') });
     touch.addEventListener('click', () => this.actions.startTouch());
+    // Centre: only what you need to start. Everything else sits in a quiet footer.
     this.attract.replaceChildren(
-      el('h1', { class: 'title', text: 'Strandlight' }),
-      el('p', { class: 'tagline', text: t('app.tagline') }),
-      el('div', { class: 'cta' }, start, touch),
-      el('p', { class: 'privacy', text: t('app.privacy') }),
-      el('a', {
-        class: 'source',
-        href: REPO_URL,
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        text: t('app.source'),
-      }),
-      this.signature(),
+      el(
+        'div',
+        { class: 'attract-center' },
+        el('h1', { class: 'title', text: 'Strandlight' }),
+        el('p', { class: 'tagline', text: t('app.tagline') }),
+        el('div', { class: 'cta' }, start, touch),
+      ),
+      el(
+        'footer',
+        { class: 'attract-footer' },
+        el('p', { class: 'privacy' }, icon('lock'), el('span', { text: t('app.privacy') })),
+        el(
+          'div',
+          { class: 'footer-links' },
+          el('a', {
+            class: 'source',
+            href: REPO_URL,
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            text: t('app.source'),
+          }),
+          this.signature(),
+        ),
+      ),
     );
   }
 
@@ -175,7 +188,7 @@ export class Shell {
   ): HTMLButtonElement {
     const b = el(
       'button',
-      { class: `icon-btn ${extra}`, type: 'button', 'aria-label': t(label), title: t(label) },
+      { class: `icon-btn ${extra}`, type: 'button', 'aria-label': t(label), 'data-tip': t(label) },
       icon(name),
     );
     b.addEventListener('click', onClick);
@@ -200,7 +213,12 @@ export class Shell {
     items.push(
       this.recording
         ? this.iconButton('stop', 'toolbar.stop', () => this.actions.toggleRecord(), 'rec')
-        : this.iconButton('record', 'toolbar.record', () => this.actions.toggleRecord()),
+        : this.iconButton(
+            'record',
+            'toolbar.record',
+            () => this.actions.toggleRecord(),
+            'rec-idle',
+          ),
       this.iconButton('help', 'toolbar.help', () => this.openHelp()),
     );
     this.toolbar.replaceChildren(...items);

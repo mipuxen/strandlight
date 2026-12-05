@@ -36,6 +36,8 @@ export class Renderer {
   private bctx: CanvasRenderingContext2D | null = null;
   private bloom: Bloom | null = null;
   readonly particles = new Particles();
+  /** Note names that float up from a string when it is played. */
+  private labels: { x: number; y: number; text: string; color: string; age: number }[] = [];
   width = 0;
   height = 0;
   private dpr = 1;
@@ -78,6 +80,28 @@ export class Renderer {
       c.width = Math.round(this.width * this.dpr);
       c.height = Math.round(this.height * this.dpr);
     }
+  }
+
+  /** Shows a note name (e.g. "E♭4") next to the point where a string was plucked. */
+  noteLabel(s: Strand, at: number, text: string, color: string): void {
+    const a = this.px(s.a);
+    const b = this.px(s.b);
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    // Offset sideways from the string, always toward the upper side so it never sits under a finger.
+    let nx = -(b.y - a.y) / len;
+    let ny = (b.x - a.x) / len;
+    if (ny > 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    this.labels.push({
+      x: a.x + (b.x - a.x) * at + nx * 22,
+      y: a.y + (b.y - a.y) * at + ny * 22,
+      text,
+      color,
+      age: 0,
+    });
+    if (this.labels.length > 24) this.labels.shift();
   }
 
   /** Normalized stage → CSS pixels. */
@@ -178,6 +202,34 @@ export class Renderer {
       c.arc(q.x, q.y, 26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f.mute.progress);
       c.stroke();
     }
+
+    // Note names: fade in quickly, drift up, fade out over ~1 s.
+    c.globalCompositeOperation = 'source-over';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = `700 15px ${f.theme.font}`;
+    for (const l of this.labels) {
+      l.age += dt;
+      const k = l.age / 1.1;
+      if (k >= 1) continue;
+      const alpha = Math.min(1, l.age * 8) * (1 - k * k);
+      const y = l.y - k * 16;
+      const w = c.measureText(l.text).width + 18;
+      c.globalAlpha = alpha * 0.8;
+      c.fillStyle = '#05060F';
+      c.beginPath();
+      c.roundRect(l.x - w / 2, y - 13, w, 26, 13);
+      c.fill();
+      c.globalAlpha = alpha * 0.6;
+      c.strokeStyle = l.color;
+      c.lineWidth = 1;
+      c.stroke();
+      c.globalAlpha = alpha;
+      c.fillStyle = l.color;
+      c.fillText(l.text, l.x, y + 0.5);
+    }
+    this.labels = this.labels.filter((l) => l.age < 1.1);
+    c.globalCompositeOperation = 'lighter';
 
     this.particles.step(dt);
     for (const p of this.particles.items) {

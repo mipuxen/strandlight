@@ -13,6 +13,7 @@ import {
   type Tuning,
 } from './core/music/mapping';
 import { MidiOut } from './core/midi/midi';
+import { midiName } from './core/music/scales';
 import { OscClient } from './core/midi/osc-client';
 import { Recorder } from './core/record/recorder';
 import { Renderer } from './core/render/renderer';
@@ -536,6 +537,7 @@ export class App {
 
   private play(s: Strand, at: number, velocity: number, now: number, fromLoop = false): void {
     s.pluck(at, 0.4 + velocity * 0.6, now);
+    this.showNote(s, at, s.note + s.bend);
     const r = this.renderer.lengthRatio(s.a, s.b);
     const mid = (s.a.x + s.b.x) / 2;
     const note = s.note + s.bend;
@@ -564,8 +566,15 @@ export class App {
 
   private playLoopEvent(e: LoopEvent): void {
     const s = this.field.byId(e.strandId);
-    if (s) s.pluck(0.5, 0.4 + e.velocity * 0.6, performance.now());
+    if (s) {
+      s.pluck(0.5, 0.4 + e.velocity * 0.6, performance.now());
+      this.showNote(s, 0.5, e.midi);
+    }
     this.audio.pluck({ midi: e.midi, timbre: e.timbre, velocity: e.velocity, pan: e.pan });
+  }
+
+  private showNote(s: Strand, at: number, midi: number): void {
+    this.renderer.noteLabel(s, at, midiName(midi), themeById(this.settings.theme).colors[s.timbre]);
   }
 
   private muteAll(): void {
