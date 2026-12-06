@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="88" alt="Strandlight logo" />
+
 # Strandlight
 
 **손으로 허공에 빛의 줄을 그리고, 연주하세요.**

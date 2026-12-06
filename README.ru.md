@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="88" alt="Strandlight logo" />
+
 # Strandlight
 
 **Рисуйте руками струны из света в воздухе. А потом играйте на них.**

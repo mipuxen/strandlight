@@ -1439,3 +1439,75 @@ kbd {
     display: none;
   }
 }
+
+/* ───────── brand mark and mode chip */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  display: block;
+  border-radius: 7px;
+  filter: drop-shadow(0 0 8px rgba(255, 79, 216, 0.35));
+}
+
+.mode-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mode-chip strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.mode-sep {
+  opacity: 0.5;
+}
+
+.mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.mode-dot.musician {
+  background: var(--accent);
+}
+
+.mode-dot.virtuoso {
+  background: var(--accent-3);
+}
+
+@media (max-width: 760px) {
+  .mode-chip {
+    top: calc(100% + 12px);
+    transform: translateX(-50%);
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand .wordmark {
+    display: none;
+  }
+}

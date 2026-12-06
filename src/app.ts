@@ -290,6 +290,7 @@ export class App {
       this.retuneAll();
     this.shell.renderToolbar();
     this.shell.renderLooper();
+    this.shell.renderModeChip();
     if (patch.bpm === undefined && patch.volume === undefined && patch.a4 === undefined)
       this.shell.renderPanel();
   }

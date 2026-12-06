@@ -6,7 +6,7 @@ import { BPM_MAX, BPM_MIN } from '../core/instruments/metronome';
 import type { Mode } from '../core/music/mapping';
 import type { RecordSource } from '../core/record/recorder';
 import type { ScaleChoice, Settings } from '../settings';
-import { el, icon } from './dom';
+import { el, icon, logoMark } from './dom';
 import { toast } from './toast';
 import { animate, SceneView } from './ghost/scene-view';
 import type { SceneId } from './ghost/scenes';
@@ -51,6 +51,8 @@ export class Shell {
   private about: HTMLElement;
   private stopHelpAnims: (() => void)[] = [];
   private camPop: HTMLElement | null = null;
+  /** Current mode and scale, shown in the middle of the top bar while playing. */
+  private modeChip = el('div', { class: 'mode-chip', hidden: true, 'aria-live': 'polite' });
   private looperRow: HTMLElement;
   private recBadge: HTMLElement;
   private countdown: HTMLElement;
@@ -111,6 +113,7 @@ export class Shell {
     this.renderPanel();
     if (this.helpOpen) this.renderHelp();
     this.renderLooper();
+    this.renderModeChip();
     if (this.statusKey) this.status.textContent = t(this.statusKey.key, this.statusKey.params);
   }
 
@@ -119,8 +122,27 @@ export class Shell {
     this.status.textContent = key ? t(key, params) : '';
   }
 
+  /** e.g. "Musician · D Dorian" or "Beginner · C Minor pentatonic". */
+  renderModeChip(): void {
+    const s = this.settings();
+    this.modeChip.hidden = !this.playing;
+    const scale =
+      s.mode === 'beginner'
+        ? `C ${t('scale.minorPentatonic')}`
+        : s.scale === 'free'
+          ? '∿ Free'
+          : `${NOTE_NAMES[s.tonic] ?? 'C'} ${t(`scale.${s.scale}` as MessageKey)}`;
+    this.modeChip.replaceChildren(
+      el('span', { class: `mode-dot ${s.mode}` }),
+      el('strong', { text: t(`mode.${s.mode}` as MessageKey) }),
+      el('span', { class: 'mode-sep', text: '·' }),
+      el('span', { text: scale }),
+    );
+  }
+
   showPlaying(): void {
     this.playing = true;
+    this.renderModeChip();
     this.attract.hidden = true;
     this.toolbar.hidden = false;
     this.renderLooper();
@@ -136,7 +158,13 @@ export class Shell {
     select.addEventListener('change', () => void setLocale(select.value));
     const menu = this.iconButton('menu', 'toolbar.menu', () => this.togglePanel());
     this.topbar.replaceChildren(
-      el('div', { class: 'wordmark', text: 'Strandlight' }),
+      el(
+        'div',
+        { class: 'brand' },
+        logoMark(26),
+        el('span', { class: 'wordmark', text: 'Strandlight' }),
+      ),
+      this.modeChip,
       el(
         'div',
         { class: 'top-actions' },

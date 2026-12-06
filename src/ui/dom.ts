@@ -67,3 +67,29 @@ export function icon(name: keyof typeof ICONS | string): SVGSVGElement {
     svg('path', { d: ICONS[name] ?? '' }),
   );
 }
+
+/** Strandlight's mark: one string of light pulled between two points. */
+export function logoMark(size = 24): SVGSVGElement {
+  const id = `sl${Math.random().toString(36).slice(2, 7)}`;
+  const grad = svg(
+    'linearGradient',
+    { id: `${id}g`, x1: 0, y1: 1, x2: 1, y2: 0 },
+    svg('stop', { offset: 0, 'stop-color': '#FF4FD8' }),
+    svg('stop', { offset: 1, 'stop-color': '#7CF7FF' }),
+  );
+  return svg(
+    'svg',
+    { viewBox: '0 0 64 64', width: size, height: size, 'aria-hidden': 'true', class: 'logo-mark' },
+    svg('defs', {}, grad),
+    svg('rect', { width: 64, height: 64, rx: 15, fill: '#0B0D1C' }),
+    svg('path', {
+      d: 'M17 47 C 26 38, 36 28, 47 17',
+      stroke: `url(#${id}g)`,
+      'stroke-width': 3.6,
+      'stroke-linecap': 'round',
+      fill: 'none',
+    }),
+    svg('circle', { cx: 17, cy: 47, r: 4.2, fill: '#FF4FD8' }),
+    svg('circle', { cx: 47, cy: 17, r: 4.2, fill: '#7CF7FF' }),
+  );
+}

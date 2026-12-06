@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="88" alt="Strandlight logo" />
+
 # Strandlight
 
 **Havoga qo'lingiz bilan yorug'lik torlarini chizing. Keyin ularni chaling.**
