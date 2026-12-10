@@ -30,7 +30,7 @@
   "dependencies": {
     "@fontsource/cormorant": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
-    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/manrope": "^5.3.2",
     "@fontsource/sora": "^5.3.0",
     "@mediapipe/tasks-vision": "1.2.3"
   },
