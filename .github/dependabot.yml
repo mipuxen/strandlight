@@ -4,10 +4,22 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Major versions can break the build, so they are upgraded by hand
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development
+      fonts:
+        patterns: ["@fontsource/*"]
+    open-pull-requests-limit: 5
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # CodeQL init and analyze must stay on the same version
+      codeql:
+        patterns: ["github/codeql-action*"]
