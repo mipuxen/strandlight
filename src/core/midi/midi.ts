@@ -1,7 +1,15 @@
 import type { Timbre } from '../music/mapping';
 
-/** Each timbre plays on its own MIDI channel (1, 2, 3). */
-export const CHANNEL: Record<Timbre, number> = { crystal: 0, harp: 1, bass: 2 };
+/** Each timbre plays on its own MIDI channel (1–7; the first three never move). */
+export const CHANNEL: Record<Timbre, number> = {
+  crystal: 0,
+  harp: 1,
+  bass: 2,
+  kalimba: 3,
+  handpan: 4,
+  rhodes: 5,
+  cello: 6,
+};
 
 export const noteOn = (ch: number, note: number, vel: number): number[] => [
   0x90 | ch,

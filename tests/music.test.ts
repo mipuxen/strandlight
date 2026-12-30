@@ -1,13 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { noteForLength, scaleNotes, timbreFor, tuningForMode } from '../src/core/music/mapping';
+import {
+  MOODS,
+  MOOD_VOICES,
+  noteForLength,
+  scaleNotes,
+  tiersFor,
+  timbreFor,
+  tuningForMode,
+} from '../src/core/music/mapping';
 import { SCALES, midiToFreq, midiName } from '../src/core/music/scales';
 
 describe('timbre by length', () => {
-  it('maps short/medium/long to crystal/harp/bass', () => {
-    expect(timbreFor(0.1)).toBe('crystal');
-    expect(timbreFor(0.25)).toBe('harp');
-    expect(timbreFor(0.55)).toBe('harp');
-    expect(timbreFor(0.7)).toBe('bass');
+  it('maps five lengths to five voices', () => {
+    expect(timbreFor(0.1, 'joyful')).toBe('crystal');
+    expect(timbreFor(0.2, 'joyful')).toBe('kalimba');
+    expect(timbreFor(0.33, 'joyful')).toBe('harp');
+    expect(timbreFor(0.5, 'joyful')).toBe('rhodes');
+    expect(timbreFor(0.7, 'joyful')).toBe('bass');
+  });
+
+  it('every mood keeps crystal, harp and bass and adds two of its own', () => {
+    for (const m of MOODS) {
+      const tiers = tiersFor(m);
+      expect(tiers).toHaveLength(5);
+      expect([tiers[0], tiers[2], tiers[4]]).toEqual(['crystal', 'harp', 'bass']);
+      expect(tiers.slice(1, 4).filter((x) => x !== 'harp')).toEqual(MOOD_VOICES[m]);
+    }
+    expect(timbreFor(0.5, 'sad')).toBe('cello');
+    expect(timbreFor(0.2, 'calm')).toBe('handpan');
+  });
+
+  it('Beginner scale follows the mood', () => {
+    expect(tuningForMode('beginner', 'lydian', 7, 'joyful').scale).toBe('majorPentatonic');
+    expect(tuningForMode('beginner', 'lydian', 7, 'sad').scale).toBe('minorPentatonic');
   });
 });
 
