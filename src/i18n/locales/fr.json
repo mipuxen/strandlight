@@ -29,5 +29,11 @@
   "guide.step3": "Gardez le pincement et tirez. Une corde de lumière vous suit.",
   "guide.step4": "Ouvrez les doigts. La corde reste dans l'air.",
   "guide.step5": "Passez l'index à travers la corde.",
-  "guide.step6": "Maintenant, pincez-la d'un coup sec. Des étincelles jaillissent."
+  "guide.step6": "Maintenant, pincez-la d'un coup sec. Des étincelles jaillissent.",
+  "toolbar.mood": "Humeur",
+  "mood.title": "Humeur",
+  "mood.joyful": "Joyeux",
+  "mood.calm": "Calme",
+  "mood.sad": "Mélancolique",
+  "mood.romantic": "Romantique"
 }

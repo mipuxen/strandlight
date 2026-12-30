@@ -29,5 +29,11 @@
   "guide.step3": "Mantenha a pinça e puxe. Uma corda de luz segue você.",
   "guide.step4": "Abra os dedos. A corda fica no ar.",
   "guide.step5": "Passe o indicador pela corda.",
-  "guide.step6": "Agora dê um peteleco rápido. Saem faíscas."
+  "guide.step6": "Agora dê um peteleco rápido. Saem faíscas.",
+  "toolbar.mood": "Clima",
+  "mood.title": "Clima",
+  "mood.joyful": "Alegre",
+  "mood.calm": "Calmo",
+  "mood.sad": "Melancólico",
+  "mood.romantic": "Romântico"
 }

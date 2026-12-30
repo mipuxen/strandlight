@@ -29,5 +29,11 @@
   "guide.step3": "つまんだまま引っぱると、光の弦がついてきます。",
   "guide.step4": "指を開くと、弦が空中に残ります。",
   "guide.step5": "人差し指で弦を横切ってください。",
-  "guide.step6": "次はすばやく弾きます。火花が散ります。"
+  "guide.step6": "次はすばやく弾きます。火花が散ります。",
+  "toolbar.mood": "ムード",
+  "mood.title": "ムード",
+  "mood.joyful": "明るい",
+  "mood.calm": "穏やか",
+  "mood.sad": "切ない",
+  "mood.romantic": "ロマンチック"
 }

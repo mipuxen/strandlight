@@ -29,5 +29,11 @@
   "guide.step3": "Sıkıştırmaya devam et ve çek. Işıktan bir tel seni izler.",
   "guide.step4": "Parmaklarını aç. Tel havada kalır.",
   "guide.step5": "İşaret parmağını telin içinden geçir.",
-  "guide.step6": "Şimdi hızlıca fiske vur. Kıvılcımlar saçılır."
+  "guide.step6": "Şimdi hızlıca fiske vur. Kıvılcımlar saçılır.",
+  "toolbar.mood": "Ruh hâli",
+  "mood.title": "Ruh hâli",
+  "mood.joyful": "Neşeli",
+  "mood.calm": "Sakin",
+  "mood.sad": "Hüzünlü",
+  "mood.romantic": "Romantik"
 }

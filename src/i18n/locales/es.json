@@ -29,5 +29,11 @@
   "guide.step3": "Sigue pellizcando y tira. Una cuerda de luz te sigue.",
   "guide.step4": "Abre los dedos. La cuerda se queda en el aire.",
   "guide.step5": "Pasa el índice a través de la cuerda.",
-  "guide.step6": "Ahora dale un golpe rápido. Saltan chispas."
+  "guide.step6": "Ahora dale un golpe rápido. Saltan chispas.",
+  "toolbar.mood": "Ánimo",
+  "mood.title": "Ánimo",
+  "mood.joyful": "Alegre",
+  "mood.calm": "Tranquilo",
+  "mood.sad": "Melancólico",
+  "mood.romantic": "Romántico"
 }

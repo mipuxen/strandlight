@@ -29,5 +29,11 @@
   "guide.step3": "Weiter zusammendrücken und ziehen. Eine Lichtsaite folgt dir.",
   "guide.step4": "Öffne die Finger. Die Saite bleibt in der Luft.",
   "guide.step5": "Streich mit dem Zeigefinger durch die Saite.",
-  "guide.step6": "Jetzt schnell anschnippen. Funken fliegen."
+  "guide.step6": "Jetzt schnell anschnippen. Funken fliegen.",
+  "toolbar.mood": "Stimmung",
+  "mood.title": "Stimmung",
+  "mood.joyful": "Fröhlich",
+  "mood.calm": "Ruhig",
+  "mood.sad": "Melancholisch",
+  "mood.romantic": "Romantisch"
 }
