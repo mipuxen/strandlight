@@ -20,7 +20,7 @@ Strandlight is an instrument that runs in the browser: in front of a webcam, the
 | Name, license | Strandlight, MIT                                                                                        | ✅                                   |
 | Stack         | Vite + TypeScript, no framework                                                                         | ✅                                   |
 | Architecture  | Serverless core + optional cloud (Supabase)                                                             | ✅ core · ⏳ cloud                   |
-| Sound         | 3 timbres by length: short = Crystal, medium = Harp, long = Bass                                        | ✅                                   |
+| Sound         | 5 voices by length, 4 moods (Kalimba, Handpan, Rhodes, Cello join Crystal, Harp, Bass)                  | ✅                                   |
 | Difficulty    | Beginner (default), Musician, Virtuoso                                                                  | ✅                                   |
 | Gestures      | Pinch to draw, pluck, flick, grab to stretch, V sign = mute, palm = sustain, two hands = pad            | ✅                                   |
 | Music tools   | Looper, metronome/BPM, scene saving, video recording                                                    | ✅                                   |
@@ -60,11 +60,22 @@ Technical requirements:
 
 All sound is synthesized with Web Audio — no sample files, so the repository stays light and license-clean. Target: under 30 ms from pluck to sound. ✅
 
-| Timbre  | Length (of screen diagonal) | Synthesis                               | Character                    |
-| ------- | --------------------------- | --------------------------------------- | ---------------------------- |
-| Crystal | under 25%                   | 2-operator FM with inharmonic overtones | Glass bell, long and bright  |
-| Harp    | 25–55%                      | Karplus-Strong in an AudioWorklet       | Warm plucked harp string     |
-| Bass    | over 55%                    | Karplus-Strong + low-pass + sub sine    | Deep, between cello and bass |
+Five tiers by length. Crystal, Harp and Bass are always there; the **mood** (Joyful, Calm, Melancholy, Romantic) fills the short and long tiers and sets the reverb, echo and the Beginner scale.
+
+| Tier       | Length (of screen diagonal) | Voice                                 | Synthesis                                    |
+| ---------- | --------------------------- | ------------------------------------- | -------------------------------------------- |
+| Very short | under 14%                   | Crystal                               | 2-operator FM with inharmonic overtones      |
+| Short      | 14–26%                      | Kalimba (Joyful, Romantic) or Handpan | Sine tine + FM tick / three tuned sine modes |
+| Medium     | 26–40%                      | Harp                                  | Karplus-Strong in an AudioWorklet            |
+| Long       | 40–58%                      | Rhodes (Joyful, Calm) or Cello        | 1:1 FM tine + tremolo / bowed detuned saws   |
+| Very long  | over 58%                    | Bass                                  | Karplus-Strong + low-pass + sub sine         |
+
+| Mood       | Short · Long     | Beginner scale     | Room                     |
+| ---------- | ---------------- | ------------------ | ------------------------ |
+| Joyful     | Kalimba · Rhodes | C major pentatonic | Short reverb, quick echo |
+| Calm       | Handpan · Rhodes | C major pentatonic | Wide reverb, slow echo   |
+| Melancholy | Handpan · Cello  | C minor pentatonic | Long dark reverb         |
+| Romantic   | Kalimba · Cello  | C minor pentatonic | Medium reverb, warm echo |
 
 Shared chain: convolution reverb with a generated impulse, stereo delay, limiter. Pad: detuned saw waves through a soft filter.
 

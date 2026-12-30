@@ -21,7 +21,7 @@ English · [O'zbekcha](README.uz.md) · [한국어](README.ko.md) · [Русск
 
 ## What it is
 
-Most "air harps" give you strings that are already there. In Strandlight **you build the instrument yourself**: pinch your thumb and index finger, pull, and let go — a glowing string stays exactly where you left it. Its **length decides its voice**: short strings ring like glass, medium ones like a harp, long ones like a bass. Then sweep a finger across them to play.
+Most "air harps" give you strings that are already there. In Strandlight **you build the instrument yourself**: pinch your thumb and index finger, pull, and let go — a glowing string stays exactly where you left it. Its **length decides its voice**: five lengths, five voices — from a glass bell to a deep bass — and a **mood** button swaps in a kalimba, handpan, Rhodes piano or cello. Then sweep a finger across them to play.
 
 | Gesture                           | What happens                                                      |
 | --------------------------------- | ----------------------------------------------------------------- |
@@ -40,7 +40,8 @@ No camera? Touch and mouse work too: **press and hold, then drag** to draw; **sw
 ## Features
 
 - **Three modes.** _Beginner_ (C minor pentatonic — no wrong notes), _Musician_ (12 scales incl. Dorian, Blues and Hijaz, 3 octaves, looper, pitch bend, sustain), _Virtuoso_ (chromatic or free tuning, velocity, A4 = 432–446 Hz, "real harp" preset, MIDI and OSC).
-- **Sound synthesized in code**, no sample files: 2-operator FM (Crystal), Karplus-Strong in an `AudioWorklet` (Harp), Karplus-Strong + sub sine (Bass), procedural convolution reverb, ping-pong delay and a limiter.
+- **Sound synthesized in code**, no sample files: 2-operator FM (Crystal), Karplus-Strong in an `AudioWorklet` (Harp), Karplus-Strong + sub sine (Bass), plus Kalimba, Handpan, Rhodes and Cello voices, procedural convolution reverb, ping-pong delay and a limiter.
+- **Four moods:** Joyful, Calm, Melancholy, Romantic — each picks two of the new voices, its own room sound and the Beginner scale.
 - **Looper** with 4 layers, quantized to the tempo. Performances are stored as events, not audio. **Metronome** 40–200 BPM with tap tempo.
 - **Scenes** save to the device, to a JSON file, or into a shareable `#scene=` link (compressed, no server).
 - **Recording** of the scene, the camera or the whole screen as MP4 (or WebM), straight to your downloads. Audio comes directly from the instrument, so no microphone is needed.

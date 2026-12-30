@@ -35,7 +35,8 @@ Kamera yo'qmi? Barmoq va sichqoncha ham ishlaydi: **bosib turing, keyin torting*
 ## Imkoniyatlar
 
 - **3 rejim:** Boshlovchi (C minor pentatonika, xato nota yo'q), Musiqachi (12 gamma, jumladan Hijoz va Blyuz, looper, pitch bend, sustain), Virtuoz (xromatik yoki erkin sozlash, velocity, A4 = 432–446 Hz, "haqiqiy arfa" preseti, MIDI va OSC).
-- **Ovoz kod bilan sintez qilinadi**, sample fayl yo'q: FM (Crystal), AudioWorklet'da Karplus-Strong (Harp), Karplus-Strong + sub sinus (Bass), reverb, delay va limiter.
+- **Ovoz kod bilan sintez qilinadi**, sample fayl yo'q: FM (Crystal), AudioWorklet'da Karplus-Strong (Harp), Karplus-Strong + sub sinus (Bass), Kalimba, Handpan, Rhodes va Violonchel, reverb, delay va limiter.
+- **5 xil uzunlik, 4 kayfiyat:** Quvnoq, Tinch, G'amgin, Romantik — har biri ikkita yangi ovoz, o'z akustikasi va gammasini tanlaydi.
 - **Looper** (4 qatlam, tempga kvantlangan), **metronom** (40–200 BPM, tap tempo).
 - **Sahnani saqlash:** qurilmaga, JSON faylga yoki ulashiladigan `#scene=` havolaga. Server kerak emas.
 - **Video yozish:** sahna, kamera yoki butun ekran, MP4 (yoki WebM) bo'lib to'g'ridan-to'g'ri yuklab olinadi. Mikrofon kerak emas.
