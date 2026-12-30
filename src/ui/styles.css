@@ -1106,22 +1106,29 @@ code {
   box-shadow: 0 0 10px currentColor;
 }
 
-.help-sound-line.crystal {
-  width: 60px;
-  background: var(--accent-2);
-  color: var(--accent-2);
+.help-sound-line.tier1 {
+  width: 40px;
 }
 
-.help-sound-line.harp {
-  width: 140px;
-  background: var(--accent);
-  color: var(--accent);
+.help-sound-line.tier2 {
+  width: 80px;
 }
 
-.help-sound-line.bass {
+.help-sound-line.tier3 {
+  width: 130px;
+}
+
+.help-sound-line.tier4 {
+  width: 185px;
+}
+
+.help-sound-line.tier5 {
   width: 240px;
-  background: var(--accent-3);
-  color: var(--accent-3);
+}
+
+.help-sound-mood {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .help-columns {
@@ -1166,7 +1173,11 @@ kbd {
   .help-columns {
     grid-template-columns: 1fr;
   }
-  .help-sound-line.bass {
+  .help-sound-line.tier4 {
+    width: 130px;
+  }
+
+  .help-sound-line.tier5 {
     width: 160px;
   }
 }
@@ -1510,4 +1521,73 @@ kbd {
   .brand .wordmark {
     display: none;
   }
+}
+
+/* ───────── mood (kayfiyat) popover */
+
+.mood-note {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mood-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mood-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mood-opt:hover {
+  background: rgb(255 255 255 / 6%);
+}
+
+.mood-opt.on {
+  border-color: var(--accent-2);
+  background: rgb(255 255 255 / 8%);
+}
+
+.mood-text {
+  display: grid;
+  gap: 2px;
+}
+
+.mood-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mood-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+}
+
+.mood-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.mode-mood {
+  color: var(--muted);
+}
+
+.mood-pop {
+  width: min(420px, calc(100vw - 24px));
 }

@@ -1,9 +1,16 @@
 import { LOCALES, locale, onLocaleChange, setLocale, t, type MessageKey } from '../i18n/i18n';
 import { MUSICIAN_SCALES, NOTE_NAMES } from '../core/music/scales';
-import { THEMES } from '../core/render/themes';
+import { THEMES, themeById } from '../core/render/themes';
 import { LOOPER_LAYERS, type Looper } from '../core/instruments/looper';
 import { BPM_MAX, BPM_MIN } from '../core/instruments/metronome';
-import type { Mode } from '../core/music/mapping';
+import {
+  MOODS,
+  MOOD_SCALE,
+  MOOD_VOICES,
+  tiersFor,
+  type Mode,
+  type Mood,
+} from '../core/music/mapping';
 import type { RecordSource } from '../core/record/recorder';
 import type { ScaleChoice, Settings } from '../settings';
 import { el, icon, logoMark } from './dom';
@@ -51,6 +58,7 @@ export class Shell {
   private about: HTMLElement;
   private stopHelpAnims: (() => void)[] = [];
   private camPop: HTMLElement | null = null;
+  private moodPop: HTMLElement | null = null;
   /** Current mode and scale, shown in the middle of the top bar while playing. */
   private modeChip = el('div', { class: 'mode-chip', hidden: true, 'aria-live': 'polite' });
   private looperRow: HTMLElement;
@@ -128,7 +136,7 @@ export class Shell {
     this.modeChip.hidden = !this.playing;
     const scale =
       s.mode === 'beginner'
-        ? `C ${t('scale.minorPentatonic')}`
+        ? `C ${t(`scale.${MOOD_SCALE[s.mood]}` as MessageKey)}`
         : s.scale === 'free'
           ? '∿ Free'
           : `${NOTE_NAMES[s.tonic] ?? 'C'} ${t(`scale.${s.scale}` as MessageKey)}`;
@@ -137,6 +145,8 @@ export class Shell {
       el('strong', { text: t(`mode.${s.mode}` as MessageKey) }),
       el('span', { class: 'mode-sep', text: '·' }),
       el('span', { text: scale }),
+      el('span', { class: 'mode-sep', text: '·' }),
+      el('span', { class: 'mode-mood', text: t(`mood.${s.mood}` as MessageKey) }),
     );
   }
 
@@ -235,6 +245,7 @@ export class Shell {
         () => this.toggleCameraPop(),
         s.showVideo ? 'on' : '',
       ),
+      this.iconButton('mood', 'toolbar.mood', () => this.toggleMoodPop(), this.moodPop ? 'on' : ''),
     ];
     if (s.mode !== 'beginner')
       items.push(this.iconButton('loop', 'toolbar.loop', () => this.actions.toggleLoop()));
@@ -355,6 +366,20 @@ export class Shell {
           (mode) => a.update({ mode }),
         ),
         t(`mode.${s.mode}.hint` as MessageKey),
+      ),
+      this.field(
+        'mood.title',
+        this.segmented(
+          t('mood.title'),
+          MOODS.map((m) => ({
+            value: m,
+            label: t(`mood.${m}` as MessageKey),
+            hint: this.moodVoices(m),
+          })),
+          s.mood,
+          (mood) => a.update({ mood }),
+        ),
+        this.moodVoices(s.mood),
       ),
       this.field(
         'settings.theme',
@@ -631,6 +656,7 @@ export class Shell {
     this.camPop?.remove();
     this.camPop = null;
     if (!open) return;
+    this.toggleMoodPop(false);
     const s = this.settings();
     const on = el('input', { type: 'checkbox', role: 'switch' });
     on.checked = s.showVideo;
@@ -670,6 +696,78 @@ export class Shell {
       ),
     );
     this.root.append(this.camPop);
+  }
+
+  /** Two dots in the colors of a mood's two new voices. */
+  private moodDots(mood: Mood): HTMLElement {
+    const theme = themeById(this.settings().theme);
+    const dots = el('span', { class: 'mood-dots', 'aria-hidden': 'true' });
+    for (const v of MOOD_VOICES[mood]) {
+      const d = el('span', { class: 'mood-dot' });
+      d.style.background = theme.colors[v];
+      d.style.color = theme.colors[v];
+      dots.append(d);
+    }
+    return dots;
+  }
+
+  /** "Kalimba · Rhodes" */
+  private moodVoices(mood: Mood): string {
+    return MOOD_VOICES[mood].map((v) => t(`voice.${v}` as MessageKey)).join(' · ');
+  }
+
+  /** Kayfiyat popover: four moods, each with its two new voices. */
+  toggleMoodPop(force?: boolean): void {
+    const open = force ?? !this.moodPop;
+    this.moodPop?.remove();
+    this.moodPop = null;
+    if (open) {
+      this.toggleCameraPop(false);
+      const s = this.settings();
+      const close = el(
+        'button',
+        { type: 'button', class: 'icon-btn cam-x', 'aria-label': t('help.close') },
+        icon('close'),
+      );
+      close.addEventListener('click', () => this.toggleMoodPop(false));
+      const list = el('div', {
+        class: 'mood-list',
+        role: 'radiogroup',
+        'aria-label': t('mood.title'),
+      });
+      for (const m of MOODS) {
+        const b = el(
+          'button',
+          {
+            type: 'button',
+            role: 'radio',
+            class: `mood-opt ${m === s.mood ? 'on' : ''}`,
+            'aria-checked': String(m === s.mood),
+          },
+          this.moodDots(m),
+          el(
+            'span',
+            { class: 'mood-text' },
+            el('strong', { text: t(`mood.${m}` as MessageKey) }),
+            el('small', { text: this.moodVoices(m) }),
+          ),
+        );
+        b.addEventListener('click', () => {
+          this.actions.update({ mood: m });
+          this.toggleMoodPop(true);
+        });
+        list.append(b);
+      }
+      this.moodPop = el(
+        'div',
+        { class: 'cam-pop mood-pop', role: 'dialog', 'aria-label': t('mood.title') },
+        el('div', { class: 'cam-head' }, el('strong', { text: t('mood.title') }), close),
+        el('p', { class: 'mood-note', text: t('mood.note') }),
+        list,
+      );
+      this.root.append(this.moodPop);
+    }
+    this.renderToolbar();
   }
 
   /** Shown inside KakaoTalk, Instagram and other in-app browsers. */
@@ -772,17 +870,28 @@ export class Shell {
     }
 
     // String length → sound, drawn to scale with each timbre's color.
+    const hs = this.settings();
+    const colors = themeById(hs.theme).colors;
     const sound = el(
       'div',
       { class: 'help-sound' },
-      ...(['crystal', 'harp', 'bass'] as const).map((tb) =>
-        el(
+      ...tiersFor(hs.mood).map((tb, i) => {
+        const line = el('span', { class: `help-sound-line tier${i + 1}` });
+        line.style.background = colors[tb];
+        line.style.color = colors[tb];
+        return el(
           'div',
           { class: 'help-sound-row' },
-          el('span', { class: `help-sound-line ${tb}` }),
-          el('span', { text: t(`help.sound.${tb}` as MessageKey) }),
-        ),
-      ),
+          line,
+          el('span', {
+            text: `${t(`help.sound.tier${i + 1}` as MessageKey)} · ${t(`voice.${tb}` as MessageKey)}`,
+          }),
+        );
+      }),
+      el('small', {
+        class: 'help-sound-mood',
+        text: `${t('mood.title')}: ${t(`mood.${hs.mood}` as MessageKey)}`,
+      }),
     );
 
     const keys: [string, MessageKey][] = [
