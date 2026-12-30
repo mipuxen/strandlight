@@ -9,6 +9,7 @@ import {
   noteForLength,
   scaleNotes,
   timbreFor,
+  TIMBRES,
   tuningForMode,
   type Tuning,
 } from './core/music/mapping';
@@ -170,6 +171,7 @@ export class App {
     }
     this.audio.setVolume(this.settings.volume);
     this.audio.a4 = this.settings.a4;
+    this.audio.setMood(this.settings.mood);
     this.field.load([]);
     await this.loadInitialScene();
     this.shell.showPlaying();
@@ -273,6 +275,7 @@ export class App {
     if (patch.volume !== undefined) this.audio.setVolume(patch.volume);
     if (patch.a4 !== undefined) this.audio.a4 = patch.a4;
     if (patch.theme !== undefined) this.applyTheme();
+    if (patch.mood !== undefined) this.audio.setMood(patch.mood);
     if (patch.mode !== undefined && patch.mode !== prevMode) {
       // Beginner has no scale choice, so moving up starts from a sensible default.
       if (
@@ -286,7 +289,12 @@ export class App {
         this.setSustain(false);
       }
     }
-    if (patch.scale !== undefined || patch.tonic !== undefined || patch.mode !== undefined)
+    if (
+      patch.scale !== undefined ||
+      patch.tonic !== undefined ||
+      patch.mode !== undefined ||
+      patch.mood !== undefined
+    )
       this.retuneAll();
     this.shell.renderToolbar();
     this.shell.renderLooper();
@@ -302,7 +310,7 @@ export class App {
 
   private tuning(): Tuning {
     const scale = this.settings.scale === 'free' ? 'chromatic' : this.settings.scale;
-    return tuningForMode(this.settings.mode, scale, this.settings.tonic);
+    return tuningForMode(this.settings.mode, scale, this.settings.tonic, this.settings.mood);
   }
 
   /** Recomputes timbre and note for every string from its length. */
@@ -311,7 +319,7 @@ export class App {
     const free = this.settings.mode === 'virtuoso' && this.settings.scale === 'free';
     for (const s of this.field.strands) {
       const r = this.renderer.lengthRatio(s.a, s.b);
-      s.timbre = timbreFor(r);
+      s.timbre = timbreFor(r, this.settings.mood);
       s.note = free ? continuousNoteForLength(r, tuning) : noteForLength(r, tuning);
     }
   }
@@ -550,7 +558,7 @@ export class App {
         s.id,
         Math.round(note),
         velocity,
-        ['crystal', 'harp', 'bass'].indexOf(s.timbre),
+        TIMBRES.indexOf(s.timbre),
       ]);
     }
     if (!fromLoop) {

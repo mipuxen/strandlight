@@ -1,4 +1,4 @@
-import type { Mode } from './core/music/mapping';
+import { MOODS, type Mode, type Mood } from './core/music/mapping';
 import type { ScaleId } from './core/music/scales';
 import type { RecordSource } from './core/record/recorder';
 
@@ -6,6 +6,8 @@ export type ScaleChoice = ScaleId | 'free';
 
 export interface Settings {
   mode: Mode;
+  /** Kayfiyat: which two new voices fill the short and long tiers. */
+  mood: Mood;
   theme: string;
   scale: ScaleChoice;
   tonic: number;
@@ -22,6 +24,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   mode: 'beginner',
+  mood: 'joyful',
   theme: 'neon-cosmos',
   scale: 'minorPentatonic',
   tonic: 0,
@@ -48,6 +51,7 @@ export function loadSettings(): Settings {
       if (typeof parsed[k] === typeof DEFAULT_SETTINGS[k])
         (out as Record<string, unknown>)[k] = parsed[k];
     }
+    if (!MOODS.includes(out.mood)) out.mood = DEFAULT_SETTINGS.mood;
     return out;
   } catch {
     return { ...DEFAULT_SETTINGS };
