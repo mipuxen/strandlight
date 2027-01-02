@@ -76,6 +76,8 @@ export class App {
   private lastMuteToast = 0;
   /** 0..1 while the V sign is being held, shown as a ring around the fingertips. */
   private muteProgress = 0;
+  /** The hand making the V sign, so the ring is drawn around the right fingers. */
+  private muteHand: Hand['key'] | null = null;
   /** When tracking became ready, and whether a hand has been seen since. */
   private trackingReadyAt = 0;
   private handSeen = false;
@@ -399,9 +401,13 @@ export class App {
         break;
       case 'mute':
         this.muteAll();
+        // Muted: hide the ring (the engine sends no more progress until the next V sign).
+        this.muteProgress = 0;
+        this.muteHand = null;
         break;
       case 'muteProgress':
         this.muteProgress = e.progress;
+        this.muteHand = e.progress > 0 ? e.hand : null;
         break;
       case 'sustain':
         if (this.settings.mode !== 'beginner') this.setSustain(e.on);
@@ -942,7 +948,7 @@ export class App {
         videoBrightness: this.settings.videoBrightness,
         pulse: this.pulse,
         mute: (() => {
-          const h = this.hands[0];
+          const h = this.hands.find((x) => x.key === this.muteHand);
           if (!h || this.muteProgress <= 0) return null;
           const a = h.points[8] as Vec2;
           const b = h.points[12] as Vec2;
