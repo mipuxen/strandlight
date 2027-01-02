@@ -690,6 +690,7 @@ export class App {
       bpm: this.settings.bpm,
       theme: this.settings.theme,
       a4: this.settings.a4,
+      mood: this.settings.mood,
     };
   }
 
@@ -701,6 +702,7 @@ export class App {
       bpm: s.bpm,
       theme: s.theme,
       a4: s.a4,
+      ...(s.mood ? { mood: s.mood } : {}),
     });
     this.field.load(s.strands);
     this.retuneAll();

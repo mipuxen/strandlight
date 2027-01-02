@@ -1,5 +1,5 @@
 import type { StrandData } from '../strings/strand';
-import type { Mode } from '../music/mapping';
+import { MOODS, type Mode, type Mood } from '../music/mapping';
 import { SCALES, type ScaleId } from '../music/scales';
 
 export const SCENE_VERSION = 1;
@@ -13,6 +13,8 @@ export interface Scene {
   bpm: number;
   theme: string;
   a4: number;
+  /** Added later: older scenes have none and keep the player's current mood. */
+  mood?: Mood;
 }
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -52,6 +54,7 @@ export function parseScene(input: unknown): Scene | null {
     bpm: num(o.bpm, 40, 200) ? Math.round(o.bpm as number) : 90,
     theme: typeof o.theme === 'string' && /^[a-z-]{2,20}$/.test(o.theme) ? o.theme : 'neon-cosmos',
     a4: num(o.a4, 432, 446) ? (o.a4 as number) : 440,
+    ...(MOODS.includes(o.mood as Mood) ? { mood: o.mood as Mood } : {}),
   };
 }
 

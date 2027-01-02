@@ -47,4 +47,10 @@ describe('scenes', () => {
     expect(parseScene({ ...scene, scale: 'toString' })?.scale).toBe('minorPentatonic');
     expect(parseScene({ ...scene, scale: 'dorian' })?.scale).toBe('dorian');
   });
+
+  it('keeps a valid mood and drops an unknown one', () => {
+    expect(parseScene({ ...scene, mood: 'sad' })?.mood).toBe('sad');
+    expect(parseScene({ ...scene, mood: 'angry' })?.mood).toBeUndefined();
+    expect(parseScene(scene)?.mood).toBeUndefined();
+  });
 });
