@@ -139,7 +139,6 @@ The core never imports the cloud layer; it stays fully usable without any server
 
 new thing here
 
-
 Translations, new scales and bug reports are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, please follow [SECURITY.md](SECURITY.md).
 
 ## Author
