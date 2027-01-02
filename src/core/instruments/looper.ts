@@ -51,6 +51,13 @@ export class Looper {
     } else if (this.state === 'recording') {
       const raw = nowBeat - this.startBeat;
       this.lengthBeats = Math.max(BEATS_PER_BAR, Math.round(raw / BEATS_PER_BAR) * BEATS_PER_BAR);
+      // The length is rounded to whole bars, so notes played past the end (or just before
+      // the rounded start) wrap into the loop instead of never playing.
+      const len = this.lengthBeats;
+      this.layers[0] = (this.layers[0] ?? []).map((e) => ({
+        ...e,
+        beat: ((e.beat % len) + len) % len,
+      }));
       this.state = 'playing';
       this.lastPos = this.position(nowBeat);
     } else if (this.state === 'playing') {

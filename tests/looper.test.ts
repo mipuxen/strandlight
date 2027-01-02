@@ -48,4 +48,25 @@ describe('Metronome', () => {
     m.tap(1);
     expect(m.bpm).toBe(120);
   });
+
+  it('keeps notes played after the rounded end of the first loop', () => {
+    const l = new Looper();
+    const played: number[] = [];
+    l.onPlay = (e) => played.push(e.beat);
+    l.toggle(0);
+    l.record(4.5, ev); // loop closes at 5.2 beats, which rounds down to 4
+    l.toggle(5.2);
+    expect(l.lengthBeats).toBe(4);
+    expect(l.layers[0]?.[0]?.beat).toBe(0.5);
+    for (let b = 5.2; b < 13.3; b += 0.05) l.tick(b);
+    expect(played).toHaveLength(2);
+  });
+
+  it('keeps a note played just before the rounded start', () => {
+    const l = new Looper();
+    l.toggle(0.6); // start rounds to beat 1
+    l.record(0.75, ev);
+    l.toggle(5);
+    expect(l.layers[0]?.[0]?.beat).toBe(3.75);
+  });
 });
