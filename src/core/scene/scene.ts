@@ -1,6 +1,6 @@
 import type { StrandData } from '../strings/strand';
 import type { Mode } from '../music/mapping';
-import type { ScaleId } from '../music/scales';
+import { SCALES, type ScaleId } from '../music/scales';
 
 export const SCENE_VERSION = 1;
 
@@ -44,7 +44,8 @@ export function parseScene(input: unknown): Scene | null {
     strands,
     mode: modes.includes(o.mode as Mode) ? (o.mode as Mode) : 'beginner',
     scale:
-      typeof o.scale === 'string' && /^[a-zA-Z]{2,20}$/.test(o.scale)
+      // Only real scale ids: an unknown name would have no notes and stop the app.
+      typeof o.scale === 'string' && Object.hasOwn(SCALES, o.scale)
         ? (o.scale as ScaleId)
         : 'minorPentatonic',
     tonic: num(o.tonic, 0, 11) ? Math.round(o.tonic as number) : 0,

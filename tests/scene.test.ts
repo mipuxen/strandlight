@@ -41,4 +41,10 @@ describe('scenes', () => {
     expect(cleaned?.strands).toHaveLength(0);
     expect(await decodeScene('not-valid!!')).toBeNull();
   });
+
+  it('replaces an unknown scale with the default instead of breaking', () => {
+    expect(parseScene({ ...scene, scale: 'notAScale' })?.scale).toBe('minorPentatonic');
+    expect(parseScene({ ...scene, scale: 'toString' })?.scale).toBe('minorPentatonic');
+    expect(parseScene({ ...scene, scale: 'dorian' })?.scale).toBe('dorian');
+  });
 });
