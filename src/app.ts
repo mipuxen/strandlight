@@ -147,6 +147,10 @@ export class App {
       this.pulse = 1;
     };
     this.osc.onStatus = () => this.shell.renderPanel();
+    this.recorder.onStop = () => {
+      this.shell.setRecording(false);
+      toast(t('toast.recordingSaved'));
+    };
 
     this.applyTheme();
     this.bindPointer();
@@ -653,9 +657,8 @@ export class App {
 
   private async toggleRecord(): Promise<void> {
     if (this.recorder.recording) {
+      // The toolbar and toast update in recorder.onStop, which also covers "Stop sharing".
       this.recorder.stop();
-      this.shell.setRecording(false);
-      toast(t('toast.recordingSaved'));
       return;
     }
     await this.shell.runCountdown();

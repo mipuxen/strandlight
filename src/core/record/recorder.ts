@@ -28,6 +28,8 @@ export class Recorder {
   private chunks: Blob[] = [];
   private extraStream: MediaStream | null = null;
   startedAt = 0;
+  /** Fires once the file is saved, however the recording ended (button or browser bar). */
+  onStop: () => void = () => {};
 
   get recording(): boolean {
     return this.rec?.state === 'recording';
@@ -68,6 +70,7 @@ export class Recorder {
       this.extraStream?.getTracks().forEach((t) => t.stop());
       this.extraStream = null;
       if (opts.source === 'camera') video.forEach((t) => t.stop());
+      this.onStop();
     };
     // If the user stops screen sharing from the browser bar, end the recording too.
     this.extraStream?.getVideoTracks()[0]?.addEventListener('ended', () => this.stop());
