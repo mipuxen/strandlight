@@ -858,6 +858,7 @@ export class App {
         this.shell.closeHelp();
         this.shell.closeAbout();
         this.shell.toggleCameraPop(false);
+        this.shell.toggleMoodPop(false);
         this.shell.togglePanel(false);
         return;
       }
