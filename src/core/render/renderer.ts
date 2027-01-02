@@ -61,6 +61,9 @@ export class Renderer {
     window.addEventListener('resize', () => this.resize());
   }
 
+  /** Called after the stage size changes (window resize, phone rotation). */
+  onResize: () => void = () => {};
+
   get usingWebGL(): boolean {
     return this.bloom !== null;
   }
@@ -80,6 +83,7 @@ export class Renderer {
       c.width = Math.round(this.width * this.dpr);
       c.height = Math.round(this.height * this.dpr);
     }
+    this.onResize();
   }
 
   /** Shows a note name (e.g. "E♭4") next to the point where a string was plucked. */

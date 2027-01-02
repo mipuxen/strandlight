@@ -138,6 +138,8 @@ export class App {
     onLocaleChange(() => this.guide.refreshText());
 
     this.field.onChange = () => this.retuneAll();
+    // Length is measured against the screen, so a new size can change notes and voices.
+    this.renderer.onResize = () => this.retuneAll();
     this.looper.onPlay = (e) => this.playLoopEvent(e);
     this.looper.onChange = () => this.shell.renderLooper();
     this.metronome.onBeat = (_beat, accent) => {
